@@ -126,8 +126,12 @@ class Fixture:
         s = SCRIPT.replace(R.BB_SHA, R.digest(BB)).replace(BM_STOCK_SHA, R.digest(BM)).replace(R.OVERLAY_SHA, R.digest(OVERLAY))
         # The autostart owned block includes absolute path text on real devices.
         # Substitute its expected text and the fixture block consistently.
-        s = s.replace("/mnt/ubi_boot", str(self.u)).replace("/mnt/sd*", str(path/"sd*"))
-        s = s.replace("/tmp/", str(self.tmp)+"/").replace("/proc/", str(self.proc)+"/")
+        # Replace in one pass: a sandbox root under /tmp must not itself
+        # be processed by the /tmp/ replacement.
+        import re
+        paths = {"/mnt/ubi_boot":str(self.u), "/mnt/sd*":str(path/"sd*"),
+                 "/tmp/":str(self.tmp)+"/", "/proc/":str(self.proc)+"/"}
+        s = re.sub("|".join(map(re.escape, paths)), lambda m: paths[m.group(0)], s)
         for cli in ("/usr/local/bin/cliprog", "/usr/bin/cliprog", "/bin/cliprog"):
             s = s.replace(cli, str(path/"no-cli"))
         if overlay_mode and not early:
