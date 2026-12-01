@@ -4,6 +4,10 @@
 
 **Always use the uninstaller matching the version currently installed.** Do not use the 1.1.3 uninstaller against a 1.0.0 installation or vice versa. **Uninstall the older version and fully reboot before installing any newer version.**
 
+## Recovery: autoABC 1.1.1–1.1.3 and changed boot chains
+
+The [multi-version recovery uninstaller](RECOVERY_UNINSTALL.md) is available as an additional v1.1.3 release asset. Use it when the ordinary uninstaller refuses a recognized newer MKV or DAC boot wrapper. It never removes other mods.
+
 ## Recovery: installed autoABC 1.1.2 with oppo-dv-mkv v2.1–v2.3
 
 If autoABC **1.1.2** was installed before the oppo-dv-mkv boot wrapper changed, the original 1.1.2 uninstaller might refuse the now-unknown wrapper. Use the special **[1.1.2 rescue uninstaller](https://github.com/DamnFine815/autoABC/releases/download/v1.1.3/autoABC-1.1.2-v2.3-rescue-uninstall.zip)** (SHA-256: `a43db7510e507aee7b8357fa3f7f36d1c14d67d0cd391c928037ce734e7e6b11`) **only for an installed BUILD_ID of 1.1.2**. It expands the exact upstream-wrapper allowlist, but preserves the 1.1.2 ID and all original safety checks. Confirm `UNINSTALLED` before rebooting, then use the new 1.1.3 CHECKONLY.
